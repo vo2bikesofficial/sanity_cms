@@ -44,7 +44,8 @@ See [`../vo_two/site/README.md`](../vo_two/site/README.md) for the full website 
 
 ## Content model
 
-- `bicycle` stores product details, uploaded image assets (main image + gallery), availability, a generated Bike GUID slug (`<url-friendly bike name>-<counter>`, e.g. `Aeroform_R9-1`), and inspection scores.
+- `bicycle` stores product details, uploaded image assets (main image + gallery), availability, a generated Bike GUID slug (`<url-friendly bike name>-<counter>`, e.g. `Aeroform_R9-1`), a hidden drag-order rank, and inspection scores.
+- The **Bicycles** list in the Studio supports drag-and-drop reordering via `@sanity/orderable-document-list`. The storefront and share workspace read that same order; bikes without a rank fall back to alphabetical order.
 - `bikeGuidCounter` keeps one document per bike name with the last counter value handed out for that model.
 - `inspectionArea` defines editable checklist areas and their maximum points.
 - `inspectionStandard` is a singleton that orders the areas and requires their maximum points to total 100.
@@ -100,5 +101,7 @@ urlFor(bicycle.image).width(800).height(600).fit('crop').url() // honours the ed
 npm install
 npm run dev
 ```
+
+Open **Content → Bicycles** to reorder bikes by dragging rows. On first use, choose **Reset Order** from that list's top-right menu to generate initial ranks, then drag as needed. The rank field is hidden on the bike edit form.
 
 Use `npm run build` to validate and build the Studio.

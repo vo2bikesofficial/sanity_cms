@@ -1,3 +1,4 @@
+import { orderRankField, orderRankOrdering } from '@sanity/orderable-document-list'
 import { TagIcon } from '@sanity/icons'
 import { defineArrayMember, defineField, defineType } from 'sanity'
 import { BikeGuidInput } from '../components/BikeGuidInput'
@@ -15,6 +16,8 @@ export const bicycle = defineType({
   title: 'Bicycle',
   type: 'document',
   icon: TagIcon,
+  // Used by the drag-and-drop Bicycles list in the Studio.
+  orderings: [orderRankOrdering],
   fields: [
     defineField({
       name: 'name',
@@ -22,6 +25,9 @@ export const bicycle = defineType({
       type: 'string',
       validation: (rule) => rule.required().min(2).max(120),
     }),
+    // Hidden value managed by @sanity/orderable-document-list. Editors reorder
+    // bikes by dragging them in the Content > Bicycles list.
+    orderRankField({ type: 'bicycle' }),
     defineField({
       name: 'slug',
       title: 'Bike GUID',

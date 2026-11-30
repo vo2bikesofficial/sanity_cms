@@ -15,7 +15,8 @@ import {BIKE_GUID_API_VERSION, generateBikeGuid, normalizeBikeModel} from '../li
  * Studio's built-in duplicate action copies every field verbatim, including the
  * locked, unique `slug` (Bike GUID). The copy then fails GUID validation and can
  * never be published. Generating the next counter value for the same bike name
- * keeps the copy publishable and leaves the original untouched.
+ * keeps the copy publishable and leaves the original untouched. The hidden
+ * drag-order rank is also dropped so the duplicate cannot occupy the same slot.
  */
 export const DuplicateBicycleAction: DocumentActionComponent = (props) => {
   const {id, type, draft, published} = props
@@ -59,7 +60,7 @@ export const DuplicateBicycleAction: DocumentActionComponent = (props) => {
       generateBikeGuid(model, client)
         .then((slug) => {
           duplicate.execute(newId, {
-            mapDocument: (document) => ({...document, slug}),
+            mapDocument: ({orderRank: _orderRank, ...document}) => ({...document, slug}),
           })
         })
         .catch((cause: unknown) => {

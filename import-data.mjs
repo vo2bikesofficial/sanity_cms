@@ -153,7 +153,7 @@ await client.createOrReplace({
 for (const bike of bicycleSeeds) {
 	const model = normalizeBikeModel(bike.name)
 	const existing = await client.fetch(
-		'*[_type == "bicycle" && name == $name][0]{_id, slug}',
+		'*[_type == "bicycle" && name == $name][0]{_id, slug, orderRank}',
 		{ name: model },
 	)
 	// Re-running the seed keeps the GUID a document already has. Documents with
@@ -164,6 +164,8 @@ for (const bike of bicycleSeeds) {
 			: await generateBikeGuid(model, client)
 	const document = {
 		...bike,
+		// Re-seeding must not wipe the order an editor set by dragging in the Studio.
+		...(existing?.orderRank != null ? { orderRank: existing.orderRank } : {}),
 		slug,
 		_type: 'bicycle',
 		image: await toImageField(bike.image),

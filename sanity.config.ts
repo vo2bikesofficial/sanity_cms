@@ -1,3 +1,4 @@
+import {orderableDocumentListDeskItem} from '@sanity/orderable-document-list'
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
@@ -13,7 +14,7 @@ export default defineConfig({
 
   plugins: [
     structureTool({
-      structure: (S) =>
+      structure: (S, context) =>
         S.list()
           .title('Content')
           .items([
@@ -25,7 +26,16 @@ export default defineConfig({
                   .schemaType('inspectionStandard')
                   .documentId('inspectionStandard'),
               ),
-            ...S.documentTypeListItems().filter((item) => item.getId() !== 'inspectionStandard'),
+            // Drag bikes up/down here; the storefront reads the same order.
+            orderableDocumentListDeskItem({
+              type: 'bicycle',
+              title: 'Bicycles',
+              S,
+              context,
+            }),
+            ...S.documentTypeListItems().filter(
+              (item) => !['inspectionStandard', 'bicycle'].includes(item.getId()),
+            ),
           ]),
     }),
     visionTool(),

@@ -11,6 +11,7 @@ const client = createClient({ projectId, dataset, apiVersion, useCdn: false })
 const bicycles = await client.fetch(`*[_type == "bicycle"]{
 	name,
 	slug,
+	orderRank,
 	available,
 	alt,
 	"image": image{
