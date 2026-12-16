@@ -104,7 +104,12 @@ export const bicycle = defineType({
     defineField({
       name: 'gallery',
       title: 'Gallery images',
+      description:
+        'Upload multiple photos at once by dragging and dropping a selection, or by multi-selecting files in the picker.',
       type: 'array',
+      options: {
+        layout: 'grid',
+      },
       of: [
         defineArrayMember({
           type: 'image',
